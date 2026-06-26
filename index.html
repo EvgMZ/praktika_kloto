@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экспертная система — ООО «Клото Полиграфия»</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════ ШАПКА ══════════════════ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🖨</div>
+    <div class="logo-text">
+      <strong>Клото Полиграфия</strong>
+      <span>г. Апрелевка · ООО «Клото»</span>
+    </div>
+  </div>
+  <div class="system-badge">⚙ Экспертная система подбора</div>
+  <nav>Прямая цепочка вывода · 16 правил</nav>
+</header>
+
+<!-- ══════════════════ ОСНОВНОЙ КОНТЕНТ ══════════════════ -->
+<main>
+  <h1 class="page-title">Советник по выбору технологии печати</h1>
+  <p class="page-subtitle">
+    Укажите параметры заказа — система подберёт оптимальную технологию печати,
+    материал и послепечатную обработку на основе базы знаний экспертов.
+  </p>
+
+  <!-- ── Форма параметров заказа ── -->
+  <div class="card">
+    <div class="card-title">📋 Параметры заказа</div>
+    <form id="order-form">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="sel-product">Тип продукции</label>
+          <select id="sel-product">
+            <option value="" disabled selected>Выберите тип...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-colors">Цветность</label>
+          <select id="sel-colors">
+            <option value="" disabled selected>Выберите цветность...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-circulation">Тираж</label>
+          <select id="sel-circulation">
+            <option value="" disabled selected>Выберите тираж...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-format">Формат</label>
+          <select id="sel-format">
+            <option value="" disabled selected>Выберите формат...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-paper">Плотность бумаги (предпочтение)</label>
+          <select id="sel-paper">
+            <option value="" selected>Определит система</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-deadline">Срок выполнения</label>
+          <select id="sel-deadline">
+            <option value="" disabled selected>Выберите срок...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sel-finishing">Послепечатная обработка</label>
+          <select id="sel-finishing">
+            <option value="" disabled selected>Выберите обработку...</option>
+          </select>
+        </div>
+
+      </div><!-- /form-grid -->
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">
+          ▶ Получить рекомендацию
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-secondary">
+          ↺ Сбросить
+        </button>
+      </div>
+    </form>
+  </div><!-- /card -->
+
+  <!-- ── Блок результатов ── -->
+  <div id="results-section" style="display:none;">
+    <div class="card">
+      <div class="card-title">💡 Рекомендации системы</div>
+      <div id="results-list" class="result-grid"></div>
+
+      <!-- Трассировка вывода -->
+      <div id="trace-toggle" class="trace-toggle">
+        <span class="arrow">▶</span>
+        Показать трассировку вывода
+      </div>
+      <div id="trace-body">
+        <div id="trace-content"></div>
+      </div>
+    </div>
+  </div><!-- /results-section -->
+
+  <!-- ── Справочная карточка правил ── -->
+  <div class="card">
+    <div class="card-title">📚 О базе знаний</div>
+    <p style="font-size:13.5px; line-height:1.7; color: var(--c-text-muted);">
+      База знаний содержит <strong>16 продукционных правил</strong> в 5 тематических группах:
+      технология печати, выбор материала, послепечатная обработка, управление сроками и
+      ценовая категория. Механизм логического вывода работает по принципу
+      <strong>прямой цепочки (forward chaining)</strong>: начиная с фактов заказа,
+      система итеративно применяет правила до достижения точки насыщения.
+      Приоритет правил исключает конфликты — правила с более высоким
+      приоритетом (срочность, тип продукции) перекрывают общие.
+    </p>
+    <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+      <span style="padding:4px 10px; border-radius:20px; background:#eef3fb; font-size:12px; font-weight:600; color:var(--c-primary)">
+        🖨 Технология печати
+      </span>
+      <span style="padding:4px 10px; border-radius:20px; background:#eef3fb; font-size:12px; font-weight:600; color:var(--c-primary)">
+        📄 Материал
+      </span>
+      <span style="padding:4px 10px; border-radius:20px; background:#eef3fb; font-size:12px; font-weight:600; color:var(--c-primary)">
+        ✨ Постпечатка
+      </span>
+      <span style="padding:4px 10px; border-radius:20px; background:#eef3fb; font-size:12px; font-weight:600; color:var(--c-primary)">
+        ⏱ Сроки
+      </span>
+      <span style="padding:4px 10px; border-radius:20px; background:#eef3fb; font-size:12px; font-weight:600; color:var(--c-primary)">
+        💰 Стоимость
+      </span>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Скрипты ── -->
+<script src="js/knowledge-base.js"></script>
+<script src="js/inference-engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

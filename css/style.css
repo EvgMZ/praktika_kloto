@@ -1,0 +1,340 @@
+/* ── Базовые переменные ─────────────────────────────────────────────────────── */
+:root {
+  --c-brand:      #1a3c6e;   /* тёмно-синий — корпоративный цвет Клото */
+  --c-accent:     #e8453c;   /* красный акцент */
+  --c-bg:         #f5f7fa;
+  --c-surface:    #ffffff;
+  --c-border:     #dde3ee;
+  --c-text:       #1e2637;
+  --c-text-muted: #6b7a99;
+  --c-primary:    #1a6fd4;
+  --c-success:    #1e8a4a;
+  --c-warning:    #c77a00;
+  --c-warning-bg: #fff8e6;
+  --radius:       10px;
+  --shadow:       0 2px 14px rgba(0,0,0,.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  min-height: 100vh;
+}
+
+/* ── Шапка ────────────────────────────────────────────────────────────────── */
+header {
+  background: var(--c-brand);
+  color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 70px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+header .logo-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+header .logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+header .logo-text strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+header .logo-text span {
+  font-size: 11px;
+  opacity: .75;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+header nav {
+  margin-left: auto;
+  font-size: 13px;
+  opacity: .8;
+}
+
+/* ── Основной контейнер ───────────────────────────────────────────────────── */
+main {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 16px 64px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-brand);
+  margin-bottom: 4px;
+}
+.page-subtitle {
+  font-size: 14px;
+  color: var(--c-text-muted);
+  margin-bottom: 28px;
+}
+
+/* ── Карточка формы ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-brand);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Сетка полей ──────────────────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.field select,
+.field input {
+  height: 42px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 7px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--c-text);
+  background: #fff;
+  transition: border-color .15s;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(26,111,212,.12);
+}
+
+/* ── Кнопки ───────────────────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--c-primary);
+  color: #fff;
+}
+.btn-primary:hover { background: #155ab5; }
+
+.btn-secondary {
+  background: #eef1f8;
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+}
+.btn-secondary:hover { background: #e2e7f2; }
+
+/* ── Блок результатов ─────────────────────────────────────────────────────── */
+#results-section {
+  animation: fadeIn .3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 640px) { .result-grid { grid-template-columns: 1fr; } }
+
+.result-card {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.result-card.primary  { border-left: 4px solid var(--c-primary); }
+.result-card.secondary{ border-left: 4px solid var(--c-success); }
+.result-card.info     { border-left: 4px solid var(--c-text-muted); }
+.result-card.warning  { border-left: 4px solid var(--c-accent); background: var(--c-warning-bg); }
+
+.result-card .rc-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--c-text-muted);
+}
+
+.result-card .rc-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-brand);
+}
+
+.result-card.warning .rc-value {
+  font-size: 14px;
+  color: var(--c-accent);
+}
+
+.result-card .rc-explanation {
+  font-size: 12.5px;
+  color: var(--c-text-muted);
+  line-height: 1.5;
+}
+
+/* ── Трассировка ──────────────────────────────────────────────────────────── */
+.trace-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-primary);
+  margin-top: 20px;
+  user-select: none;
+}
+.trace-toggle .arrow { transition: transform .2s; }
+.trace-toggle.open .arrow { transform: rotate(90deg); }
+
+#trace-body {
+  margin-top: 12px;
+  display: none;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#trace-body.open { display: block; }
+
+.trace-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.trace-row:last-child { border-bottom: none; }
+
+.trace-id {
+  background: var(--c-brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: .3px;
+}
+
+.trace-content {
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.trace-content strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.trace-action {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  padding: 2px 0;
+}
+.trace-action.skipped { text-decoration: line-through; opacity: .6; }
+
+/* ── Нет результатов ──────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--c-text-muted);
+}
+.empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
+
+/* ── Бейдж «система» ──────────────────────────────────────────────────────── */
+.system-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  color: #fff;
+}
